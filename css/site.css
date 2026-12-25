@@ -1,10 +1,26 @@
+/* Fonts are self-hosted (Latin subset, weights 400-700) so no visitor data
+   goes to a third party and the CSP can stay at 'self'. Licenses in fonts/. */
+@font-face {
+    font-family: 'Inter';
+    src: url('../fonts/inter.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../fonts/jetbrains-mono.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
+}
+
 :root {
     --bg: #0a0a0f;
     --bg-card: #12121a;
     --bg-card-hover: #1a1a25;
     --text: #e4e4e7;
-    --text-muted: #71717a;
-    --text-dim: #52525b;
+    --text-muted: #a1a1aa;
+    --text-dim: #8b8b95;
     --accent: #06b6d4;
     --accent-glow: rgba(6, 182, 212, 0.15);
     --accent-2: #8b5cf6;
@@ -28,6 +44,29 @@ body {
     color: var(--text);
     line-height: 1.7;
     overflow-x: hidden;
+}
+
+/* ====== KEYBOARD ACCESS ====== */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.skip-link {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 200;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 600;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
 }
 
 /* ====== NAV ====== */
@@ -267,13 +306,6 @@ section {
     pointer-events: none;
 }
 
-.about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: start;
-}
-
 .about-text p {
     color: var(--text-muted);
     margin-bottom: 1.25rem;
@@ -384,6 +416,11 @@ section {
     opacity: 1;
 }
 
+/* Touch screens have no hover, so always show the captions there. */
+@media (hover: none) {
+    .photo-card .photo-label { opacity: 1; color: var(--text); }
+}
+
 /* ====== CAREER PHOTOS ====== */
 .career-photos {
     display: grid;
@@ -474,61 +511,6 @@ section {
     color: var(--text-muted);
     font-size: 0.95rem;
     max-width: 600px;
-}
-
-/* ====== BLOG ====== */
-.blog-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1.5rem;
-}
-
-.blog-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 2rem;
-    transition: all 0.3s;
-    text-decoration: none;
-    color: inherit;
-    display: block;
-}
-
-.blog-card:hover {
-    border-color: var(--accent);
-    background: var(--bg-card-hover);
-    transform: translateY(-2px);
-}
-
-.blog-date {
-    font-family: var(--mono);
-    font-size: 0.7rem;
-    color: var(--text-dim);
-    letter-spacing: 0.05em;
-}
-
-.blog-card h3 {
-    font-size: 1.15rem;
-    font-weight: 600;
-    margin: 0.75rem 0 0.5rem;
-    letter-spacing: -0.01em;
-}
-
-.blog-card p {
-    color: var(--text-muted);
-    font-size: 0.9rem;
-    line-height: 1.6;
-}
-
-.blog-tag {
-    display: inline-block;
-    font-family: var(--mono);
-    font-size: 0.65rem;
-    padding: 0.2rem 0.5rem;
-    background: var(--accent-glow);
-    color: var(--accent);
-    border-radius: 4px;
-    margin-top: 1rem;
 }
 
 /* ====== RECOMMENDATIONS ====== */
@@ -688,27 +670,17 @@ footer .heart {
     }
 }
 
-.fade-in {
+/* Content is visible by default. main.js adds .js to <html>, so if the script
+   is blocked or fails to load, nothing stays hidden. */
+.js .fade-in {
     opacity: 0;
     transform: translateY(20px);
-    transition: all 0.6s ease;
+    transition: opacity 0.6s ease, transform 0.6s ease;
 }
 
-.fade-in.visible {
+.js .fade-in.visible {
     opacity: 1;
-    transform: translateY(0);
-}
-
-/* Never let a reveal animation hide content. If the visitor prefers
-   reduced motion, skip the animation entirely and show everything. */
-@media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .fade-in {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-    .cursor { animation: none; }
+    transform: none;
 }
 
 /* ====== CURSOR BLINK ====== */
@@ -746,11 +718,17 @@ footer .heart {
 
 /* ====== RESPONSIVE ====== */
 @media (max-width: 768px) {
-    .nav-toggle {
+    .js .nav-toggle {
         display: block;
     }
 
-    .nav-links {
+    /* Without JS there is no menu button, so keep the links on screen. */
+    html:not(.js) nav { flex-wrap: wrap; }
+    .nav-links { gap: 0.75rem; }
+    .nav-links a { font-size: 0.7rem; }
+    .js .nav-links a { font-size: 0.875rem; }
+
+    .js .nav-links {
         display: none;
         position: absolute;
         top: 100%;
@@ -764,7 +742,7 @@ footer .heart {
         border-bottom: 1px solid var(--border);
     }
 
-    .nav-links.open {
+    .js .nav-links.open {
         display: flex;
     }
 
@@ -781,16 +759,8 @@ footer .heart {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .about-grid {
-        grid-template-columns: 1fr;
-    }
-
     .hero-grid {
         display: none;
-    }
-
-    .blog-grid {
-        grid-template-columns: 1fr;
     }
 
     .photo-strip {
@@ -806,4 +776,35 @@ footer .heart {
         flex-direction: column;
         align-items: center;
     }
+}
+
+/* ====== 404 ====== */
+.not-found {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.not-found p:not(.section-label) {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+/* ====== REDUCED MOTION (keep last so it wins) ====== */
+/* Never let a reveal animation hide content. If the visitor prefers
+   reduced motion, skip the animation entirely and show everything. */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .fade-in {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+    .hero-tag, .hero h1, .hero-bio, .hero-links {
+        opacity: 1;
+        animation: none;
+    }
+    .cursor { animation: none; }
 }
