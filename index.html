@@ -8,8 +8,10 @@
         (Rules > Transform Rules > "Security headers"); this copy travels with the
         code. Browsers enforce BOTH, so loosen the Cloudflare rule before adding
         any new source here. No inline script or style: use js/ and css/.
+        cloudflareinsights.com is Cloudflare Web Analytics (visitor counts, no
+        cookies). Cloudflare adds its script tag; connect-src lets it report.
     -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Greg Wilcox | ggw.me</title>
     <meta name="description" content="Greg Wilcox — Manager of Technical Security Programs at Amazon, leading a team of security TPMs. 20+ years in tech, PMP certified. Traveler, smart-home tinkerer, and Mariners fan based in San Diego.">
