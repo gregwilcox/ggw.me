@@ -16,7 +16,7 @@
     <title>Greg Wilcox | ggw.me</title>
     <meta name="description" content="Greg Wilcox — Manager of Technical Security Programs at Amazon, leading a team of security TPMs. 20+ years in tech, PMP certified. Traveler, smart-home tinkerer, and Mariners fan based in San Diego.">
     <link rel="canonical" href="https://ggw.me/">
-    <meta name="theme-color" content="#0a0a0f">
+    <meta name="theme-color" content="#0b1f38">
     <meta name="color-scheme" content="dark">
     <meta name="author" content="Greg Wilcox">
 
@@ -73,9 +73,9 @@
     }
     </script>
     <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
     <!-- Bump ?v= when css or js changes: Cloudflare lets browsers cache them for 4 hours. -->
     <link rel="stylesheet" href="css/site.css?v=20261225">
+    <link rel="stylesheet" href="css/refresh.css?v=20261225">
     <script src="js/main.js?v=20261225" defer></script>
 </head>
 <body>
@@ -99,37 +99,45 @@
     <main id="main">
     <!-- HERO -->
     <section class="hero">
-        <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-content">
-            <p class="hero-tag">hello, world</p>
-            <h1>I'm <span class="accent">Greg Wilcox</span><span class="cursor" aria-hidden="true"></span></h1>
+            <h1>Greg Wilcox</h1>
+            <p class="hero-lead">I lead technical security programs at Amazon.</p>
             <p class="hero-bio">
-                Manager of Technical Security Programs at Amazon, leading a team of security TPMs.
-                20+ years turning complex problems into elegant solutions — from AT&T to
-                Microsoft to Amazon. Tech enthusiast, baseball fan, and always planning the
-                next adventure.
+                More than 20 years in tech, from a retail floor at AT&amp;T to Microsoft to
+                managing a team of security program managers. Mariners fan, traveler, and
+                smart-home tinkerer in San Diego.
             </p>
             <div class="hero-links">
                 <a href="#contact" class="btn btn-primary">Get in touch</a>
-                <a href="#about" class="btn">Learn more</a>
+                <a href="#experience" class="btn">See my experience</a>
             </div>
+        </div>
+        <div class="hero-photo">
+                <picture>
+                    <source srcset="images/greg-headshot-480.avif 480w, images/greg-headshot-720.avif 720w" sizes="(max-width: 768px) 9rem, 380px" type="image/avif">
+                    <img src="images/greg-headshot.jpg" width="720" height="960" alt="Greg Wilcox">
+                </picture>
         </div>
     </section>
 
-    <div class="divider"><hr></div>
+    <!-- LINE SCORE: years per employer, 2004 to 2026 -->
+    <section class="score" aria-label="Career by the numbers">
+        <table>
+            <caption>Career line score</caption>
+            <thead>
+                <tr><th scope="col"><span class="sr-only">Measure</span></th><th scope="col">Idaho telecom</th><th scope="col">AT&amp;T</th><th scope="col">Microsoft</th><th scope="col">Amazon</th><th scope="col" class="total">Total</th></tr>
+            </thead>
+            <tbody>
+                <tr><th scope="row">Years</th><td>1&frac12;</td><td>14</td><td>3</td><td>4&frac12;</td><td class="total">23</td></tr>
+            </tbody>
+        </table>
+    </section>
 
     <!-- ABOUT -->
     <section id="about" class="fade-in">
-        <p class="section-label">About</p>
         <h2 class="section-title">A bit about me</h2>
 
         <div class="about-intro">
-            <div class="about-photo">
-                <picture>
-                    <source srcset="images/greg-headshot-480.avif 480w, images/greg-headshot-720.avif 720w" sizes="280px" type="image/avif">
-                    <img src="images/greg-headshot.jpg" width="720" height="960" alt="Greg Wilcox" loading="lazy" decoding="async">
-                </picture>
-            </div>
             <div class="about-text">
                 <p>
                     I'm a PMP-certified program manager and passionate problem solver with over two decades
@@ -150,35 +158,10 @@
                     mini pinscher Ellie, or geeking out over the latest in tech. From cruising the Caribbean
                     to wandering through Southeast Asia, travel is my reset button.
                 </p>
-                <div class="tag-list">
-                    <span class="tag">Program Management</span>
-                    <span class="tag">Security</span>
-                    <span class="tag">Agile / Scrum</span>
-                    <span class="tag">Process Automation</span>
-                    <span class="tag">GRC</span>
-                    <span class="tag">Workforce Transformation</span>
-                    <span class="tag">Operations</span>
-                    <span class="tag">PMP</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="about-stats">
-            <div class="stat-card">
-                <div class="stat-number">20+</div>
-                <div class="stat-label">Years in Tech</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">PMP</div>
-                <div class="stat-label">Certified</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">PSM I</div>
-                <div class="stat-label">Scrum Master</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">GRCP</div>
-                <div class="stat-label">GRC Professional</div>
+                <p class="creds">
+                    Certified <strong>Project Management Professional</strong>,
+                    <strong>Professional Scrum Master</strong>, and <strong>GRC Professional</strong>.
+                </p>
             </div>
         </div>
     </section>
@@ -187,7 +170,6 @@
 
     <!-- EXPERIENCE -->
     <section id="experience" class="fade-in">
-        <p class="section-label">Experience</p>
         <h2 class="section-title">Where I've been</h2>
         <div class="timeline">
             <div class="timeline-item">
@@ -258,7 +240,6 @@
 
     <!-- RECOMMENDATIONS -->
     <section id="recommendations" class="fade-in">
-        <p class="section-label">Recommendations</p>
         <h2 class="section-title">What colleagues say</h2>
         <div class="quote-grid">
             <figure class="quote-card">
@@ -296,38 +277,37 @@
 
     <!-- OFF THE CLOCK -->
     <section id="off-the-clock" class="fade-in">
-        <p class="section-label">Life</p>
         <h2 class="section-title">Off the clock</h2>
 
         <div class="photo-strip">
-            <div class="photo-card">
+            <figure class="photo-card">
                 <picture>
                     <source srcset="images/greg-beach-portrait-480.avif 480w, images/greg-beach-portrait-700.avif 700w" sizes="(max-width: 768px) 45vw, 250px" type="image/avif">
                     <img src="images/greg-beach-portrait.jpg" width="700" height="934" alt="Greg on a tropical beach" loading="lazy" decoding="async">
                 </picture>
-                <div class="photo-label">Island life</div>
-            </div>
-            <div class="photo-card">
+                <figcaption>Island life</figcaption>
+            </figure>
+            <figure class="photo-card">
                 <picture>
                     <source srcset="images/greg-joe-hogwarts-480.avif 480w, images/greg-joe-hogwarts-700.avif 700w" sizes="(max-width: 768px) 45vw, 250px" type="image/avif">
                     <img src="images/greg-joe-hogwarts.jpg" width="700" height="875" alt="Greg and Joe at Hogwarts" loading="lazy" decoding="async">
                 </picture>
-                <div class="photo-label">Wizarding World with Joe</div>
-            </div>
-            <div class="photo-card">
+                <figcaption>Wizarding World with Joe</figcaption>
+            </figure>
+            <figure class="photo-card">
                 <picture>
                     <source srcset="images/greg-joe-concert-480.avif 480w, images/greg-joe-concert-700.avif 700w" sizes="(max-width: 768px) 45vw, 250px" type="image/avif">
                     <img src="images/greg-joe-concert.jpg" width="700" height="934" alt="Greg and Joe at a concert" loading="lazy" decoding="async">
                 </picture>
-                <div class="photo-label">Concert nights</div>
-            </div>
-            <div class="photo-card">
+                <figcaption>Concert nights</figcaption>
+            </figure>
+            <figure class="photo-card">
                 <picture>
                     <source srcset="images/greg-disney-480.avif 480w, images/greg-disney-700.avif 700w" sizes="(max-width: 768px) 45vw, 250px" type="image/avif">
                     <img src="images/greg-disney.jpg" width="700" height="789" alt="Greg with Mickey Mouse at Disney" loading="lazy" decoding="async">
                 </picture>
-                <div class="photo-label">Never too old for Disney</div>
-            </div>
+                <figcaption>Never too old for Disney</figcaption>
+            </figure>
         </div>
 
         <div class="hobby-grid">
@@ -369,7 +349,6 @@
 
     <!-- CONTACT -->
     <section id="contact" class="contact-section fade-in">
-        <p class="section-label">Contact</p>
         <h2 class="section-title">Let's connect</h2>
         <p class="contact-subtitle">
             Whether it's about tech, program management, travel recs, or Mariners hot takes — I'd love to hear from you.
@@ -383,26 +362,13 @@
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                 <span>LinkedIn</span>
             </a>
-            <a href="https://facebook.com/gregwilcox" target="_blank" rel="noopener" class="contact-card">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                <span>Facebook</span>
-            </a>
-            <a href="https://x.com/GregWilcox" target="_blank" rel="noopener" class="contact-card">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733-16zM4 20l6.768-6.768M20 4l-6.768 6.768"/></svg>
-                <span>X / Twitter</span>
-            </a>
-            <a href="https://www.tiktok.com/@gregdub" target="_blank" rel="noopener" class="contact-card">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg>
-                <span>TikTok</span>
-            </a>
-            <a href="https://instagram.com/gr3gdub" target="_blank" rel="noopener" class="contact-card">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-                <span>Instagram</span>
-            </a>
-            <a href="https://snapchat.com/add/gregdub" target="_blank" rel="noopener" class="contact-card">
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6 2 11c0 2.1.74 4.03 1.97 5.55L3 21l4.45-1.97A9.9 9.9 0 0 0 12 20c5.52 0 10-4 10-9s-4.48-9-10-9z"/><circle cx="12" cy="11" r="3"/></svg>
-                <span>Snapchat</span>
-            </a>
+        </div>
+        <div class="contact-more">
+            <a href="https://facebook.com/gregwilcox" target="_blank" rel="noopener">Facebook</a>
+            <a href="https://x.com/GregWilcox" target="_blank" rel="noopener">X / Twitter</a>
+            <a href="https://www.tiktok.com/@gregdub" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://instagram.com/gr3gdub" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://snapchat.com/add/gregdub" target="_blank" rel="noopener">Snapchat</a>
         </div>
     </section>
 
@@ -410,7 +376,7 @@
 
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2026 Greg Wilcox &middot; Built with <span class="heart">&hearts;</span> and too much coffee</p>
+        <p>&copy; 2026 Greg Wilcox. Built by hand, with too much coffee.</p>
     </footer>
 </body>
 </html>
